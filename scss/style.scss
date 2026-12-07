@@ -1,0 +1,37 @@
+@use "sass:map";
+@use "variables" as *;
+@use "theme" as *;
+@use "mixins" as *;
+@use "header" as *;
+
+body {
+  font-family: $font-family-base;
+  margin: 0;
+  transition:
+    background-color $transition-base,
+    color $transition-base;
+
+  // Thème clair par défaut
+  background-color: map.get($light-theme, bg);
+  color: map.get($light-theme, text);
+
+  // Thème sombre : classe .dark-mode posée sur <body> par script.js
+  &.dark-mode {
+    background-color: map.get($dark-theme, bg);
+    color: map.get($dark-theme, text);
+  }
+}
+
+body .container {
+  max-width: $container-max-width;
+  margin: 0 auto;
+  padding: $spacing-lg;
+}
+
+.button {
+  @include button;
+}
+
+.card {
+  @include card;
+}

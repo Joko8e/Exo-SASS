@@ -1,0 +1,31 @@
+@use "sass:map";
+
+// Définition des thèmes avec couleurs.
+// Les deux maps doivent partager les mêmes clés.
+$light-theme: (
+  bg: white,
+  text: black,
+  surface: #f4f6f8,
+  primary: #3498db,
+  primary-hover: #2980b9,
+  secondary: #2c3e50,
+  secondary-hover: #1a252f,
+  accent: #f1c40f,
+  on-primary: white,
+  on-secondary: white,
+  shadow: rgba(0, 0, 0, 0.1),
+);
+
+$dark-theme: (
+  bg: #222,
+  text: white,
+  surface: #333,
+  primary: #2471a3,
+  primary-hover: #1b4f72,
+  secondary: #17202a,
+  secondary-hover: #0b0f14,
+  accent: #f1c40f,
+  on-primary: white,
+  on-secondary: white,
+  shadow: rgba(0, 0, 0, 0.5),
+);

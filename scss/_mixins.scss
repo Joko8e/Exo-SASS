@@ -1,0 +1,64 @@
+@use "sass:map";
+@use "variables" as *;
+@use "theme" as *;
+
+// Applique une liste de propriétés (propriété: clé de thème) avec les
+// couleurs d'un thème donné.
+@mixin theme-props($theme, $props) {
+  @each $property, $key in $props {
+    #{$property}: map.get($theme, $key);
+  }
+}
+
+// Applique les couleurs du thème clair, puis celles du thème sombre
+// lorsque la classe .dark-mode est présente sur un ancêtre.
+// Usage : @include themed((background-color: bg, color: text));
+@mixin themed($props) {
+  @include theme-props($light-theme, $props);
+
+  .dark-mode & {
+    @include theme-props($dark-theme, $props);
+  }
+}
+
+// Mixin pour les boutons. Les couleurs sont des clés de thème, ce qui permet
+// de créer d'autres variantes (ex : @include button(secondary, secondary-hover)).
+@mixin button(
+  $bg-key: primary,
+  $hover-key: primary-hover,
+  $text-key: on-primary
+) {
+  padding: $spacing-sm $spacing-xl;
+  border-radius: $border-radius;
+  border: none;
+  cursor: pointer;
+  font-size: $font-size-base;
+  transition:
+    background-color $transition-base,
+    color $transition-base;
+
+  @include themed((background-color: $bg-key, color: $text-key));
+
+  &:hover {
+    @include themed((background-color: $hover-key));
+  }
+}
+
+// Mixin pour les cartes. Mêmes principes : clés de thème paramétrables.
+@mixin card($bg-key: surface, $text-key: text, $shadow-key: shadow) {
+  margin-top: $spacing-md;
+  padding: $spacing-lg;
+  border-radius: $border-radius-lg;
+  text-align: center;
+  box-shadow: 2px 2px 10px map.get($light-theme, $shadow-key);
+  transition:
+    background-color $transition-base,
+    color $transition-base,
+    box-shadow $transition-base;
+
+  @include themed((background-color: $bg-key, color: $text-key));
+
+  .dark-mode & {
+    box-shadow: 2px 2px 10px map.get($dark-theme, $shadow-key);
+  }
+}

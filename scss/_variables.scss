@@ -1,0 +1,25 @@
+// Variables globales (hors couleurs : voir _theme.scss)
+
+// Espacements
+$spacing-xs: 10px;
+$spacing-sm: 12px;
+$spacing-md: 15px;
+$spacing-lg: 20px;
+$spacing-xl: 24px;
+
+$padding-base: $spacing-sm;
+
+// Typographie
+$font-family-base: Arial, sans-serif;
+$font-size-base: 16px;
+$font-size-title: 24px;
+
+// Bordures
+$border-radius: 5px;
+$border-radius-lg: 8px;
+
+// Mise en page
+$container-max-width: 1100px;
+
+// Animations
+$transition-base: 0.3s ease;
