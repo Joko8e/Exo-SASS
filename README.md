@@ -17,23 +17,5 @@ Dans cette évaluation, vous allez optimiser et modulariser les styles d'un site
 
 ---
 
-## Fichiers fournis
-
-```plaintext
-/sass_evaluation
-├── css/
-│   ├── style.css      # Fichier CSS compilé
-├── scss/
-│   ├── style.scss     # Fichier SCSS principal
-│   ├── _variables.scss  # Variables globales (à compléter)
-│   ├── _mixins.scss     # Mixins partiellement définis (à compléter)
-│   ├── _theme.scss      # Système de thèmes partiellement implémenté
-│   ├── _header.scss     # Styles du header
-├── js/
-│   ├── script.js       # Script JS permettant de basculer entre thèmes
-├── index.html         # Page HTML pour tester les styles
-├── README.md          # Explication du projet
-```
-
 _Une page Notion vous a été transmise pour accéder à cette évaluation. Veuillez vous y rendre afin d'obtenir toutes les informations concernant celui-ci._
 # Exo-SASS
